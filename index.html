@@ -453,6 +453,7 @@
             <tr><th scope="row">YouTube</th><td>youtube.com in the XR browser</td><td>YouTube XR, its own player with quality and 360° video</td></tr>
             <tr><th scope="row">Files</th><td>Photos, videos and music</td><td>Every folder on the phone</td></tr>
             <tr><th scope="row">OpenXR, Daydream and Cardboard games</th><td class="only">Not included</td><td>Patches game APKs on the phone, installs them and runs them in the viewer</td></tr>
+            <tr><th scope="row">Loka Hands engine (beta)</th><td class="only">Coming later</td><td>Optional download, used on its own once installed</td></tr>
             <tr><th scope="row">LokaConnect and OpenXR broker</th><td class="only">Not included yet</td><td>Bundled, installed from Settings</td></tr>
           </tbody>
         </table>
@@ -528,6 +529,7 @@
             <p class="cmd-foot">Shizuku is running when the last line reads <code>shizuku_starter exit with 0</code>. Then open Loka Vision Pro and tap Allow. Took the armv7 zip? Swap <code>arm64</code> for <code>armv7</code> in the second command. After the phone restarts, run only the last one.</p>
           </div>
           <p class="apk-links">Something not working? Run <code>.\adb logcat -d &gt; "$HOME\Desktop\loka-log.txt"</code> and email the file to <a href="mailto:mr.malikelbialy@gmail.com">mr.malikelbialy@gmail.com</a>. Just the APK, without the extras: <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-arm64.apk">arm64</a> · <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-armv7.apk">armv7</a></p>
+          <p class="apk-links">New, in beta: <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Hands.apk">Loka Hands</a>, our own hand-tracking engine. Install it next to the app with <code>.\adb install -r "..\Loka_Hands.apk"</code> and hand tracking switches to it on its own; uninstall it to go back.</p>
         </div>
       </div>
     </div>
@@ -667,6 +669,10 @@
         <details class="faq-item">
           <summary>The Shizuku command says &ldquo;No such file&rdquo; or &ldquo;not found&rdquo;</summary>
           <p>Older guides start Shizuku with <code>start.sh</code>, a file that current Shizuku no longer creates: use the command above instead. If that one fails too, open Shizuku, tap <em>Start by connecting to a computer</em>, then <em>View command</em>, and run the command it shows with <code>.\</code> in front of <code>adb</code>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is Loka Hands?</summary>
+          <p>Our own hand-tracking engine, a small separate app. With it installed, Loka Vision Pro tracks your hands through it: it brightens a dim room before looking for hands, keeps your left and right hands from swapping, and learns your bone lengths so the 3D hand stays steady. It's in beta: if tracking feels worse, uninstall it and the built-in tracker takes over again.</p>
         </details>
         <details class="faq-item">
           <summary>Which version do I download?</summary>
