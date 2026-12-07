@@ -12,3 +12,9 @@ The site links to the latest release of this repository, which the app's Release
 - `Loka_Vision_Pro-arm64.apk` and `Loka_Vision_Pro-armv7.apk`: the APK alone
 
 Loka Vision Pro is free software under GPL-3.0. Source requests: mr.malikelbialy@gmail.com
+
+## Pages
+
+- `index.html`: the site, including the Google Play vs full build comparison
+- `privacy.html`: privacy policy (linked from Google Play)
+- `delete-account.html`: how to delete a Pessoas account (linked from Google Play)

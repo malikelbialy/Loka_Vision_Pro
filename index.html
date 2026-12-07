@@ -241,6 +241,23 @@
   .cmd-list .cmd { margin-top: 6px; }
   .cmd-foot { margin: 0; padding: 0 16px 16px; font-size: 13px; color: var(--muted); }
 
+  /* editions */
+  #editions { --accent: var(--mint); }
+  .editions-wrap { overflow-x: auto; }
+  .editions { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 16px; }
+  .editions caption { text-align: left; font: 400 13px/1.6 var(--mono); color: var(--muted); padding-bottom: 14px; }
+  .editions th, .editions td { text-align: left; vertical-align: top; padding: 16px 20px 16px 0; border-top: 1px solid var(--line); }
+  .editions thead th { border-top: 0; padding-bottom: 12px; }
+  .editions thead th span { display: block; font: 400 13px/1.5 var(--mono); color: var(--muted); font-weight: 400; }
+  .editions thead th b { display: block; font-size: 20px; font-weight: 700; font-stretch: 92%; }
+  .editions thead th:nth-child(2) b { color: var(--mint); }
+  .editions thead th:nth-child(3) b { color: var(--cyan); }
+  .editions tbody th { width: 26%; font: 500 13px/1.8 var(--mono); color: var(--muted); }
+  .editions td { width: 37%; color: #e1e2e4; }
+  .editions .only { color: var(--muted); }
+  .editions-actions { display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: center; margin-top: 32px; }
+  .editions-note { margin: 14px 0 0; font-size: 14px; color: var(--muted); max-width: 40em; }
+
   /* sequence */
   #inside { --accent: var(--violet); }
   .sequence { list-style: none; margin: 0; padding: 0; }
@@ -329,6 +346,15 @@
     .source-box { grid-template-columns: 1fr; padding: 24px; }
       .versions { grid-template-columns: 1fr; }
     .zip-list li { grid-template-columns: 18px 1fr; row-gap: 2px; padding-block: 8px; }
+    /* editions: one block per feature, Play and full labelled inline */
+    .editions { min-width: 0; }
+    .editions thead { display: none; }
+    .editions tr, .editions th, .editions td { display: block; width: auto; }
+    .editions tbody tr { padding: 14px 0; border-top: 1px solid var(--line); }
+    .editions tbody th, .editions td { border-top: 0; padding: 2px 0; }
+    .editions td::before { display: block; font: 500 12px/1.6 var(--mono); }
+    .editions tbody td:nth-of-type(1)::before { content: "Google Play"; color: var(--mint); }
+    .editions tbody td:nth-of-type(2)::before { content: "Full build"; color: var(--cyan); }
     .zip-list span:last-child { grid-column: 2; text-align: left; }
   }
   @media (max-width: 420px) {
@@ -349,6 +375,7 @@
       <span>Loka Vision Pro</span>
     </a>
     <nav class="nav" aria-label="Main">
+      <a href="#editions">Play or full</a>
       <a href="#install">Install</a>
       <a href="#inside">Inside the viewer</a>
       <a href="#specs">Specs</a>
@@ -399,6 +426,44 @@
       </figure>
     </div>
   </div>
+
+  <section id="editions" aria-labelledby="editions-title">
+    <div class="wrap section">
+      <div class="section-head">
+        <span class="label">Two editions</span>
+        <h2 id="editions-title">Tap install on Google Play, or take the full build.</h2>
+        <p>Google Play doesn't allow apps that rewrite other apps or install APKs, so the Play edition leaves those out. Everything you use inside the viewer is the same in both, and both are free.</p>
+      </div>
+      <div class="editions-wrap">
+        <table class="editions">
+          <caption>What changes between the two</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span>Feature</span></th>
+              <th scope="col"><b>Google Play</b><span>closed testing now</span></th>
+              <th scope="col"><b>Full build</b><span>from this site</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Install</th><td>One tap, no PC</td><td>Over USB from Windows, with the zip below</td></tr>
+            <tr><th scope="row">Updates</th><td>Automatic, through Google Play</td><td>The app finds new versions and installs them</td></tr>
+            <tr><th scope="row">Passthrough, VR, 6DoF, hands</th><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Browser, assistant, Pessoas</th><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Android apps in windows</th><td>Yes, with Shizuku</td><td>Yes, with Shizuku</td></tr>
+            <tr><th scope="row">YouTube</th><td>youtube.com in the XR browser</td><td>YouTube XR, its own player with quality and 360° video</td></tr>
+            <tr><th scope="row">Files</th><td>Photos, videos and music</td><td>Every folder on the phone</td></tr>
+            <tr><th scope="row">OpenXR, Daydream and Cardboard games</th><td>Games already on the phone open in the viewer</td><td>Also patches game APKs on the phone and installs them</td></tr>
+            <tr><th scope="row">LokaConnect and OpenXR broker</th><td class="only">Not included yet</td><td>Bundled, installed from Settings</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="editions-actions">
+        <a class="btn btn-primary" href="mailto:mr.malikelbialy@gmail.com?subject=Loka%20Vision%20Pro%20%E2%80%94%20Google%20Play%20test&amp;body=The%20Google%20account%20(Gmail)%20I%20use%20on%20my%20phone%3A%20">Join the Google Play test</a>
+        <a class="btn btn-ghost" href="#install">Get the full build</a>
+      </div>
+      <p class="editions-note">Send the Gmail address you use on your phone. Once it's on the tester list, <a href="https://play.google.com/apps/testing/com.loka.visionpro">this link</a> lets you join and install from Google Play. Stay in the test for 14 days: that's what gets Loka Vision Pro published for everyone.</p>
+    </div>
+  </section>
 
   <section id="install" aria-labelledby="install-title">
     <div class="wrap section">
@@ -636,7 +701,7 @@
         </div>
         <a class="btn btn-ghost" href="mailto:mr.malikelbialy@gmail.com?subject=Loka%20Vision%20Pro%20source%20request&amp;body=Version%3A%20">Request the source</a>
       </div>
-      <p class="credits">Built with code from MagicXR and PhoneXR by Samrat Beketov, used under GPL-3.0. Also uses GeckoView, ARCore, MediaPipe, ONNX Runtime, LuaJIT, libyuv, Resonance Audio and Shizuku.</p>
+      <p class="credits">Based on <a href="https://github.com/mt-VR/HyperXR">HyperMagic (HyperXR)</a> by mt-VR and contributors, and built with code from MagicXR and PhoneXR by Samrat Beketov, all used under GPL-3.0. Also uses GeckoView, ARCore, MediaPipe, ONNX Runtime, LuaJIT, libyuv, Resonance Audio and Shizuku.</p>
     </div>
   </section>
 </main>
@@ -647,6 +712,8 @@
       <img src="logo-mark.png" alt="" width="28" height="28">
       <span>Loka Vision Pro</span>
     </a>
+    <a href="privacy.html">Privacy</a>
+    <a href="delete-account.html">Delete your account</a>
     <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0 license</a>
     <a href="mailto:mr.malikelbialy@gmail.com">mr.malikelbialy@gmail.com</a>
     <span>© <span id="year">2026</span> Malik El-Bialy</span>
