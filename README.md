@@ -15,6 +15,10 @@ Loka Vision Pro is free software under GPL-3.0. Source requests: mr.malikelbialy
 
 ## Pages
 
-- `index.html`: the site, including the Google Play vs full build comparison
+- `index.html`: the home page, with both downloads and the Google Play vs full build comparison
+- `install-android.html`, `install-iphone.html` and their Arabic versions `*-ar.html`: step-by-step install guides
+- `site.css`: styles for these pages; `img/`: frames rendered by the app's own test
+
+The pages are generated: edit `_build/*.py` and run `python3 _build/build.py`. It also writes `sitemap.xml` and `robots.txt`.
 - `privacy.html`: privacy policy (linked from Google Play)
 - `delete-account.html`: how to delete a Pessoas account (linked from Google Play)

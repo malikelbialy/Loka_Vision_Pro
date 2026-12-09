@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://malikelbialy.github.io/Loka_Vision_Pro/sitemap.xml

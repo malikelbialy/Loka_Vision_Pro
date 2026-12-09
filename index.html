@@ -3,804 +3,206 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loka Vision Pro — Mixed reality on the phone you already own</title>
-<meta name="description" content="Loka Vision Pro turns an Android phone and a cheap VR viewer into a mixed reality headset: camera passthrough, 6DoF tracking with ARCore, hand tracking and an OpenXR runtime. Free, GPL-3.0, installed from your PC.">
-<meta name="theme-color" content="#050506">
+<title>Loka Vision Pro: mixed reality on the phone you already own</title>
+<meta name="description" content="Loka Vision Pro turns an Android phone or an iPhone and a cheap VR viewer into a mixed reality headset: camera passthrough, 6DoF tracking, hand tracking, windows around you and 46 viewer lens profiles. Free and open source.">
+<link rel="canonical" href="https://malikelbialy.github.io/Loka_Vision_Pro/">
+<meta name="theme-color" content="#0c0c0e">
+<meta name="author" content="Malik El-Bialy">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:title" content="Loka Vision Pro">
-<meta property="og:description" content="Mixed reality on the phone you already own. Free for Android 8.0+.">
-<meta property="og:image" content="logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Loka Vision Pro">
+<meta property="og:title" content="Loka Vision Pro: mixed reality on the phone you already own">
+<meta property="og:description" content="Loka Vision Pro turns an Android phone or an iPhone and a cheap VR viewer into a mixed reality headset: camera passthrough, 6DoF tracking, hand tracking, windows around you and 46 viewer lens profiles. Free and open source.">
+<meta property="og:url" content="https://malikelbialy.github.io/Loka_Vision_Pro/">
+<meta property="og:image" content="https://malikelbialy.github.io/Loka_Vision_Pro/img/hero-library.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    /* sampled from the logo */
-    --cyan: #00eaf5;
-    --teal: #00adab;
-    --sky: #39d6ff;
-    --violet: #c098f1;
-    --magenta: #dc5fd4;
-    --orange: #ffab58;
-    --yellow: #fee473;
-    --mint: #3eb59f;
-
-    --bg: #050506;
-    --surface: #0d0e11;
-    --surface-2: #14161a;
-    --line: #23252b;
-    --ink: #f2f2ef;
-    --ink-soft: #cfd0d3;
-    --muted: #9a9ca3;
-
-    --radius: 12px;
-    --wrap: 1160px;
-    --gutter: clamp(20px, 5vw, 48px);
-    --label-col: 220px;
-    --col-gap: 48px;
-    --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-    --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --spectrum: linear-gradient(90deg, var(--cyan), var(--sky) 22%, var(--violet) 44%, var(--magenta) 62%, var(--orange) 82%, var(--yellow));
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 400 17px/1.6 var(--sans);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a { color: var(--sky); text-underline-offset: 3px; }
-  a:hover { color: var(--ink); }
-  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
-  code, kbd { font-family: var(--mono); font-size: 0.88em; }
-  kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-2); }
-
-  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
-  .muted { color: var(--muted); }
-
-  .skip {
-    position: absolute; left: 12px; top: -60px;
-    background: var(--cyan); color: #000; padding: 10px 14px; border-radius: 6px;
-    font-weight: 600; text-decoration: none; z-index: 30;
-  }
-  .skip:focus { top: 12px; }
-
-  /* ---------- header ---------- */
-  .site-header {
-    position: sticky; top: 0; z-index: 20;
-    background: rgba(5, 5, 6, 0.95);
-  }
-  /* the logo's ribbon, once, as the page's signature line */
-  .site-header::after { content: ""; display: block; height: 2px; background: var(--spectrum); }
-  .site-header .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
-  .brand {
-    display: flex; align-items: center; gap: 10px;
-    color: var(--ink); text-decoration: none;
-    font-weight: 700; font-stretch: 108%; letter-spacing: -0.01em; font-size: 18px;
-  }
-  .brand:hover { color: var(--ink); }
-  .brand img { width: 36px; height: 36px; display: block; }
-  .nav { display: flex; gap: 24px; margin-left: auto; }
-  .nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
-  .nav a:hover { color: var(--ink); }
-
-  /* ---------- buttons ---------- */
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 13px 20px; border-radius: 9px;
-    font: 600 16px/1.2 var(--sans); text-decoration: none;
-    border: 1px solid transparent; cursor: pointer; background: none; color: inherit;
-    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
-  }
-  .btn svg { width: 18px; height: 18px; flex: none; }
-  .btn-primary { background: var(--cyan); color: #001417; }
-  .btn-primary:hover { background: var(--ink); color: #000; }
-  .btn-primary:active { background: var(--teal); color: #001417; }
-  .btn-ghost { border-color: var(--line); color: var(--ink); }
-  .btn-ghost:hover { border-color: var(--muted); color: var(--ink); }
-  .btn-ghost:active { background: var(--surface-2); }
-  .btn-sm { padding: 8px 14px; font-size: 14px; border-radius: 8px; }
-
-  /* ---------- hero ---------- */
-  .hero { padding-block: clamp(52px, 9vw, 112px) clamp(48px, 7vw, 88px); }
-  .hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 0 0 20px; }
-  .eyebrow b { color: var(--cyan); font-weight: 500; }
-  h1 {
-    margin: 0; font-weight: 800; font-stretch: 70%;
-    font-size: clamp(48px, 7.8vw, 96px); line-height: 0.93; letter-spacing: -0.02em;
-    text-transform: uppercase;
-  }
-  h1 .c { color: var(--cyan); }
-  h1 .m { color: var(--magenta); }
-  .lede { margin: 26px 0 32px; max-width: 34em; color: var(--ink-soft); font-size: 18px; }
-  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; }
-  .hero-note { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
-
-  /* stereo viewport: what the phone shows inside the viewer */
-  .stereo {
-    position: relative;
-    background: #000; border: 1px solid var(--line); border-radius: 24px;
-    padding: 14px; aspect-ratio: 2 / 1.08;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-  }
-  .stereo::after { content: ""; position: absolute; top: 14px; bottom: 14px; left: 50%; width: 1px; background: #1a1b1f; }
-  .eye {
-    position: relative; overflow: hidden; border-radius: 50% / 46%;
-    background:
-      radial-gradient(ellipse at 50% 50%, transparent 52%, #000 78%),
-      linear-gradient(180deg, #1b1d21 0%, #131519 58%, #24201c 58.2%, #191714 100%);
-  }
-  .scene { position: absolute; inset: 0; }
-  .eye--left .scene { transform: translateX(5px); }
-  .eye--right .scene { transform: translateX(-5px); }
-  .panel {
-    position: absolute; left: 24%; top: 20%; width: 52%; height: 44%;
-    background: #0b0c0f; border-radius: 7px; box-shadow: 0 0 0 1px rgba(255,255,255,.14);
-    display: grid; place-items: center; overflow: hidden;
-  }
-  .panel img { width: 46%; height: auto; display: block; }
-  .panel-bar { position: absolute; left: 0; right: 0; top: 0; height: 14%; display: flex; align-items: center; gap: 3px; padding: 0 6%; background: #15171b; }
-  .panel-bar i { display: block; width: 4px; height: 4px; border-radius: 50%; background: #4a4d55; }
-  .clock { position: absolute; right: 16%; top: 12%; font: 500 10px/1 var(--mono); color: var(--ink); opacity: .85; }
-  .pinch { position: absolute; left: 60%; top: 55%; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--magenta); }
-  .pinch::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--magenta); }
-  .dock { position: absolute; left: 32%; right: 32%; bottom: 18%; height: 7%; display: flex; justify-content: space-between; }
-  .dock b { width: 16%; aspect-ratio: 1; border-radius: 3px; background: #34363d; }
-  .dock b:nth-child(1) { background: var(--cyan); }
-  .dock b:nth-child(3) { background: var(--violet); }
-  .dock b:nth-child(4) { background: var(--yellow); }
-  .stereo-caption {
-    display: flex; justify-content: space-between; gap: 12px; margin-top: 12px;
-    font: 400 12px/1.4 var(--mono); color: var(--muted);
-  }
-
-  /* ---------- sections ---------- */
-  section { border-top: 1px solid var(--line); }
-  .section { padding-block: clamp(60px, 8vw, 104px); }
-  .section-head { display: grid; grid-template-columns: var(--label-col) 1fr; gap: 20px var(--col-gap); margin-bottom: 44px; }
-  .label { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 12px; }
-  .label::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 10px; background: var(--accent, var(--cyan)); vertical-align: 1px; }
-  h2 {
-    margin: 0; font-weight: 750; font-stretch: 80%;
-    font-size: clamp(31px, 4.3vw, 50px); line-height: 1.02; letter-spacing: -0.015em; max-width: 18em;
-  }
-  .section-head p { grid-column: 2; margin: 0; max-width: 40em; color: var(--ink-soft); }
-
-  /* install */
-  #install { --accent: var(--cyan); background: var(--surface); }
-  .install-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: var(--col-gap); align-items: start; }
-  .install-grid > * { min-width: 0; }
-  .steps { list-style: none; margin: 0 0 28px; padding: 0; counter-reset: s; }
-  .steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; padding: 18px 0; border-top: 1px solid var(--line); }
-  .steps li:first-child { border-top: 0; padding-top: 0; }
-  .steps li::before {
-    content: counter(s); grid-row: span 2; display: grid; place-items: center;
-    width: 32px; height: 32px; border-radius: 50%; font: 600 14px/1 var(--mono); color: #000;
-    background: var(--c);
-  }
-  .steps li:nth-child(1) { --c: var(--cyan); }
-  .steps li:nth-child(2) { --c: var(--violet); }
-  .steps li:nth-child(3) { --c: var(--magenta); }
-  .steps h3 { margin: 4px 0 0; font-size: 19px; font-weight: 650; font-stretch: 96%; }
-  .steps p { margin: 0; color: var(--ink-soft); font-size: 16px; }
-  .pick-title { margin: 0 0 14px; font: 500 13px/1.5 var(--mono); color: var(--muted); }
-  .versions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-  .version {
-    display: grid; gap: 4px; padding: 18px; border-radius: var(--radius);
-    border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none;
-    transition: border-color .15s ease, background-color .15s ease;
-  }
-  .version:hover { border-color: var(--muted); color: var(--ink); }
-  .version:active { background: var(--surface-2); }
-  .version--main { border-color: var(--cyan); }
-  .version--main:hover { border-color: var(--ink); }
-  .version-name { font-weight: 700; font-size: 20px; font-stretch: 92%; }
-  .version-name em { font: 500 11px/1 var(--mono); font-style: normal; color: #001417; background: var(--cyan); padding: 4px 6px; border-radius: 4px; margin-left: 8px; vertical-align: 3px; }
-  .version-note { color: var(--ink-soft); font-size: 15px; }
-  .version-file { font: 400 12px/1.6 var(--mono); color: var(--muted); margin-top: 6px; }
-  .version-help { margin: 0 0 36px; font-size: 14px; color: var(--muted); }
-
-  .zip { border: 1px solid var(--line); border-radius: var(--radius); background: #070809; margin-bottom: 16px; }
-  .zip-list { list-style: none; margin: 0; padding: 8px 0; }
-  .zip-list li { display: grid; grid-template-columns: 18px auto 1fr; align-items: center; gap: 12px; padding: 9px 16px; font-size: 14px; }
-  .zip-list code { color: var(--ink); }
-  .zip-list span:last-child { color: var(--muted); text-align: right; }
-  .zip-icon { width: 12px; height: 12px; border-radius: 3px; }
-  .zip-icon--apk { background: var(--cyan); }
-  .zip-icon--dir { background: var(--violet); }
-  .zip-icon--shizuku { background: var(--magenta); }
-  .zip-icon--txt { background: var(--yellow); }
-  /* notes rather than files: the explanation wraps, left-aligned, under a fixed-width key */
-  .zip-list--notes li { grid-template-columns: 18px 112px 1fr; align-items: baseline; }
-  .zip-list--notes .zip-icon { align-self: center; }
-  .zip-list--notes span:last-child { text-align: left; line-height: 1.45; }
-
-  .terminal { border: 1px solid var(--line); border-radius: var(--radius); background: #070809; overflow: hidden; }
-  .terminal-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 400 12px/1 var(--mono); color: var(--muted); }
-  .cmd {
-    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
-    padding: 10px 10px 10px 14px; margin-top: 8px; border-radius: 8px; background: #070809; border: 1px solid var(--line);
-  }
-  .cmd code { white-space: pre-wrap; word-break: break-all; color: var(--ink); }
-  .copy {
-    font: 500 12px/1 var(--mono); padding: 8px 10px; border-radius: 6px;
-    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-soft); cursor: pointer; min-width: 74px;
-  }
-  .copy:hover { border-color: var(--muted); color: var(--ink); }
-  .copy[data-state="done"] { border-color: var(--mint); color: var(--mint); }
-  .copy[data-state="fail"] { border-color: var(--orange); color: var(--orange); }
-  .apk-links { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
-  .cmd-list { list-style: none; margin: 0; padding: 14px 16px 4px; counter-reset: c; }
-  .cmd-list li { counter-increment: c; margin-bottom: 14px; }
-  .cmd-step { display: block; font: 500 12px/1.5 var(--mono); color: var(--muted); }
-  .cmd-step::before { content: counter(c) " · "; color: var(--cyan); }
-  .cmd-list .cmd { margin-top: 6px; }
-  .cmd-foot { margin: 0; padding: 0 16px 16px; font-size: 13px; color: var(--muted); }
-
-  /* editions */
-  #editions { --accent: var(--mint); }
-  .editions-wrap { overflow-x: auto; }
-  .editions { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 16px; }
-  .editions caption { text-align: left; font: 400 13px/1.6 var(--mono); color: var(--muted); padding-bottom: 14px; }
-  .editions th, .editions td { text-align: left; vertical-align: top; padding: 16px 20px 16px 0; border-top: 1px solid var(--line); }
-  .editions thead th { border-top: 0; padding-bottom: 12px; }
-  .editions thead th span { display: block; font: 400 13px/1.5 var(--mono); color: var(--muted); font-weight: 400; }
-  .editions thead th b { display: block; font-size: 20px; font-weight: 700; font-stretch: 92%; }
-  .editions thead th:nth-child(2) b { color: var(--mint); }
-  .editions thead th:nth-child(3) b { color: var(--cyan); }
-  .editions tbody th { width: 26%; font: 500 13px/1.8 var(--mono); color: var(--muted); }
-  .editions td { width: 37%; color: #e1e2e4; }
-  .editions .only { color: var(--muted); }
-  .editions-actions { display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: center; margin-top: 32px; }
-  .editions-note { margin: 14px 0 0; font-size: 14px; color: var(--muted); max-width: 40em; }
-
-  /* sequence */
-  #inside { --accent: var(--violet); }
-  .sequence { list-style: none; margin: 0; padding: 0; }
-  .sequence li { display: grid; grid-template-columns: var(--label-col) 1fr 1fr; gap: 12px var(--col-gap); padding: 26px 0; border-top: 1px solid var(--line); }
-  .sequence .n { font: 500 14px/1.9 var(--mono); color: var(--c); }
-  .sequence li:nth-child(1) { --c: var(--cyan); }
-  .sequence li:nth-child(2) { --c: var(--violet); }
-  .sequence li:nth-child(3) { --c: var(--magenta); }
-  .sequence li:nth-child(4) { --c: var(--yellow); }
-  .sequence h3 { margin: 0; font-size: 22px; font-weight: 650; font-stretch: 95%; line-height: 1.25; }
-  .sequence p { margin: 0; color: var(--ink-soft); }
-
-  /* spec sheet */
-  #specs { --accent: var(--magenta); }
-  .spec { margin: 0; display: grid; grid-template-columns: calc(var(--label-col) + var(--col-gap)) 1fr; }
-  .spec dt, .spec dd { padding: 18px 0; border-top: 1px solid var(--line); margin: 0; }
-  .spec dt { font: 500 13px/1.8 var(--mono); color: var(--muted); padding-right: 24px; }
-  .spec dd { color: #e1e2e4; }
-  .tag {
-    display: inline-block; font: 500 11px/1 var(--mono); padding: 4px 7px; margin-left: 8px;
-    border: 1px solid rgba(192, 152, 241, .45); border-radius: 4px; color: var(--violet); vertical-align: 2px;
-  }
-
-  /* viewers */
-  #viewers { --accent: var(--orange); }
-  .viewers-layout { display: grid; grid-template-columns: var(--label-col) 1fr; gap: 24px var(--col-gap); }
-  .big-number { font-weight: 800; font-stretch: 62%; font-size: clamp(100px, 14vw, 176px); line-height: .84; letter-spacing: -0.03em; color: var(--orange); }
-  .big-number + p { margin: 10px 0 0; font-family: var(--mono); font-size: 13px; color: var(--muted); }
-  .viewer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .viewer-list li { font: 500 14px/1 var(--mono); padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; }
-  .viewer-list li.more { color: var(--muted); border-style: dashed; }
-  .viewers-copy { margin: 0 0 24px; max-width: 40em; color: var(--ink-soft); }
-
-  /* limits */
-  #limits { --accent: var(--yellow); }
-  .limits { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--col-gap); }
-  .limits h3 { margin: 0 0 6px; font: 500 13px/1.5 var(--mono); color: var(--muted); }
-  .limits ul { margin: 0 0 32px; padding: 0; list-style: none; }
-  .limits li { padding: 14px 0; border-top: 1px solid var(--line); color: #e1e2e4; }
-
-  /* faq */
-  #faq { --accent: var(--sky); }
-  .faq { border-top: 1px solid var(--line); margin-left: calc(var(--label-col) + var(--col-gap)); }
-  .faq-item { border-bottom: 1px solid var(--line); }
-  .faq-item summary {
-    cursor: pointer; list-style: none; padding: 20px 0; font-weight: 600; font-size: 19px; font-stretch: 96%;
-    display: flex; justify-content: space-between; align-items: center; gap: 16px;
-  }
-  .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary::after { content: "+"; font: 500 22px/1 var(--mono); color: var(--muted); flex: none; }
-  .faq-item[open] summary::after { content: "–"; color: var(--sky); }
-  .faq-item summary:hover { color: var(--sky); }
-  .faq-item p { margin: 0 0 22px; max-width: 46em; color: var(--ink-soft); }
-
-  /* source */
-  #source { --accent: var(--mint); }
-  .source-box { display: grid; grid-template-columns: 1fr auto; gap: 24px var(--col-gap); align-items: end; padding: 32px; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--line); }
-  .source-box p { margin: 0 0 12px; max-width: 42em; color: var(--ink-soft); }
-  .source-box p:last-child { margin: 0; }
-  .credits { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 54em; }
-
-  /* footer */
-  .site-footer { border-top: 1px solid var(--line); padding: 32px 0 44px; font-size: 14px; color: var(--muted); }
-  .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
-  .site-footer a { color: var(--muted); }
-  .site-footer a:hover { color: var(--ink); }
-  .site-footer .brand { margin-right: auto; font-size: 15px; }
-  .site-footer .brand img { width: 28px; height: 28px; }
-
-  /* ---------- responsive ---------- */
-  @media (max-width: 980px) {
-    .hero-grid, .install-grid { grid-template-columns: 1fr; }
-    .section-head, .viewers-layout, .spec { grid-template-columns: 1fr; }
-    .section-head p { grid-column: 1; }
-    .label { padding-top: 0; }
-    .sequence li { grid-template-columns: 48px 1fr; }
-    .sequence li p { grid-column: 2; }
-    .spec dt { padding-bottom: 0; }
-    .spec dd { border-top: 0; padding-top: 4px; }
-    .limits { grid-template-columns: 1fr; }
-    .faq { margin-left: 0; }
-  }
-  @media (max-width: 720px) {
-    .nav { display: none; }
-    .header-cta { margin-left: auto; }
-    .source-box { grid-template-columns: 1fr; padding: 24px; }
-      .versions { grid-template-columns: 1fr; }
-    .zip-list li { grid-template-columns: 18px 1fr; row-gap: 2px; padding-block: 8px; }
-    .zip-list--notes li { grid-template-columns: 18px 1fr; }
-    /* editions: one block per feature, Play and full labelled inline */
-    .editions { min-width: 0; }
-    .editions thead { display: none; }
-    .editions tr, .editions th, .editions td { display: block; width: auto; }
-    .editions tbody tr { padding: 14px 0; border-top: 1px solid var(--line); }
-    .editions tbody th, .editions td { border-top: 0; padding: 2px 0; }
-    .editions td::before { display: block; font: 500 12px/1.6 var(--mono); }
-    .editions tbody td:nth-of-type(1)::before { content: "Google Play"; color: var(--mint); }
-    .editions tbody td:nth-of-type(2)::before { content: "Full build"; color: var(--cyan); }
-    .zip-list span:last-child { grid-column: 2; text-align: left; }
-  }
-  @media (max-width: 420px) {
-    .stereo { padding: 10px; gap: 6px; border-radius: 16px; }
-    .stereo-caption { flex-direction: column; gap: 2px; }
-    .cmd { grid-template-columns: 1fr; }
-    .copy { justify-self: start; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Loka Vision Pro", "applicationCategory": "MultimediaApplication", "operatingSystem": "Android 8.0+, iOS 16+", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Loka Vision Pro turns an Android phone or an iPhone and a cheap VR viewer into a mixed reality headset: camera passthrough, 6DoF tracking, hand tracking, windows around you and 46 viewer lens profiles. Free and open source.", "url": "https://malikelbialy.github.io/Loka_Vision_Pro/", "image": "https://malikelbialy.github.io/Loka_Vision_Pro/img/hero-library.jpg", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "author": {"@type": "Person", "name": "Malik El-Bialy", "alternateName": "Loka", "url": "https://malikelbialy.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on both phones, with no account required. It's free software under GPL-3.0: never pay anyone for it."}}, {"@type": "Question", "name": "Why install Android from a PC instead of tapping the APK?", "acceptedAnswer": {"@type": "Answer", "text": "Phones often flag a large APK opened from the browser as unsafe and refuse it. Installing over USB with Google's own adb skips that prompt, and the same cable starts Shizuku. The <a href=\"install-android.html\">Android guide</a> walks through it."}}, {"@type": "Question", "name": "Why does the iPhone app need Sideloadly?", "acceptedAnswer": {"@type": "Answer", "text": "Apple only lets an app from outside the App Store onto an iPhone once it's signed. Sideloadly signs it with your own free Apple ID, for 7 days at a time. The <a href=\"install-iphone.html\">iPhone guide</a> has every step."}}, {"@type": "Question", "name": "Will updating wipe my settings?", "acceptedAnswer": {"@type": "Answer", "text": "No. On Android every release is signed with the same key, and the app finds and installs new versions itself. On iPhone, re-signing keeps your settings."}}, {"@type": "Question", "name": "Do I need the PC after every restart?", "acceptedAnswer": {"@type": "Answer", "text": "Only for Shizuku, and only on Android 10 or older. From Android 11 on, Shizuku starts over Wi-Fi with wireless debugging."}}, {"@type": "Question", "name": "Does it work without ARCore?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tracking drops to 3DoF (head rotation only) and the camera still shows the room. With ARCore you get 6DoF."}}, {"@type": "Question", "name": "What is Loka Hands?", "acceptedAnswer": {"@type": "Answer", "text": "Our own hand-tracking engine for Android, a small separate app in beta. Install it next to Loka Vision Pro with <code>.\\adb install -r \"..\\Loka_Hands.apk\"</code> (<a href=\"https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Hands.apk\">download</a>) and tracking switches to it; uninstall it to go back."}}, {"@type": "Question", "name": "What does Shizuku do, and is it safe?", "acceptedAnswer": {"@type": "Answer", "text": "Shizuku is a free, open-source app that lets Loka Vision Pro open your Android apps in windows without root. It only runs when you start it, and it asks before any app may use it."}}, {"@type": "Question", "name": "Something isn't working. What should I send?", "acceptedAnswer": {"@type": "Answer", "text": "Each guide ends with the common errors and their fixes. If yours isn't there, email <a href=\"mailto:mr.malikelbialy@gmail.com\">mr.malikelbialy@gmail.com</a> with your phone model and what you saw; on Android, the guide's log command makes a file to attach."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Loka Vision Pro, back to top">
-      <img src="logo-mark.png" alt="" width="36" height="36">
-      <span>Loka Vision Pro</span>
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#editions">Editions</a>
-      <a href="#install">Install</a>
-      <a href="#iphone">iPhone</a>
-      <a href="#inside">Inside the viewer</a>
-      <a href="#specs">Specs</a>
-      <a href="#faq">FAQ</a>
-      <a href="#source">Source</a>
-    </nav>
-    <a class="btn btn-primary btn-sm header-cta" href="#install">Download</a>
+<nav class="dock" aria-label="Site"><a class="dock-brand" href="index.html"><img src="logo-mark.png" alt="" width="26" height="26"><span>Loka Vision Pro</span></a><a class="app" href="index.html" style="--c:#2fbf71" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span class="tip">Home</span><span class="sr">Home</span></a><a class="app" href="index.html#get" style="--c:#00adab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span class="tip">Download</span><span class="sr">Download</span></a><a class="app" href="install-android.html" style="--c:#3eb59f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM8 5.5 6.8 3.8M16 5.5l1.2-1.7"/><circle cx="9.5" cy="9.5" r=".6" fill="currentColor"/><circle cx="14.5" cy="9.5" r=".6" fill="currentColor"/><path d="M6 13h12"/></svg><span class="tip">Android guide</span><span class="sr">Android guide</span></a><a class="app" href="install-iphone.html" style="--c:#8f6bf0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5.5h3M11 18.5h2"/></svg><span class="tip">iPhone guide</span><span class="sr">iPhone guide</span></a><a class="app" href="index.html#features" style="--c:#f0a93b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><span class="tip">What it does</span><span class="sr">What it does</span></a><a class="app" href="index.html#faq" style="--c:#4d8ff7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8M12 17h.01"/></svg><span class="tip">Questions</span><span class="sr">Questions</span></a></nav>
+<main id="main">
+<header class="hero" id="top">
+  <div class="hero-card">
+    <div class="hero-bg" role="img" aria-label="Inside the viewer: the Loka Vision Pro library and dock floating over a street at night"></div>
+    <p class="hero-meta"><strong>Mixed reality for phones</strong>Android 8.0+ and iPhone XS+ · free · GPL-3.0</p>
+    <h1 class="hero-title"><span>Loka</span><span>Vision <span class="pro">Pro</span></span></h1>
+    <div class="hero-foot">
+      <a class="btn btn-light" href="install-android.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM8 5.5 6.8 3.8M16 5.5l1.2-1.7"/><circle cx="9.5" cy="9.5" r=".6" fill="currentColor"/><circle cx="14.5" cy="9.5" r=".6" fill="currentColor"/><path d="M6 13h12"/></svg>Install on Android</a>
+      <a class="btn btn-glass" href="install-iphone.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5.5h3M11 18.5h2"/></svg>Install on iPhone</a>
+      <p class="note">Your phone is already a headset. It only needs a viewer and fifteen minutes.</p>
+    </div>
   </div>
 </header>
 
-<main id="main">
-  <div class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow"><b>Free</b> · Android 8.0+ · GPL-3.0</p>
-        <h1>Your phone is <span class="c">already</span> a <span class="m">headset.</span></h1>
-        <p class="lede">Slide it into a cheap VR viewer and Loka Vision Pro opens up the room around you: camera passthrough, 6DoF tracking through ARCore, and windows you move with a pinch of your fingers.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#install">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
-            Download for your phone
-          </a>
-          <a class="btn btn-ghost" href="#specs">Read the spec sheet</a>
-        </div>
-        <p class="hero-note">One zip: the app, Shizuku, Google's platform-tools and the steps. Installed over USB from Windows.</p>
-      </div>
+<section class="section"><p class="statement" data-statement><span class="w">Slide</span> <span class="w">your</span> <span class="w">phone</span> <span class="w">into</span> <span class="w">a</span> <span class="w">cheap</span> <span class="w">VR</span> <span class="w">viewer,</span> <span class="w">and</span> <span class="w"><span class="logo-chip"><img src="logo-mark.png" alt=""></span></span> <span class="w">Loka</span> <span class="w">Vision</span> <span class="w">Pro</span> <span class="w">puts</span> <span class="w">your</span> <span class="w">room,</span> <span class="w">your</span> <span class="w">hands</span> <span class="w">and</span> <span class="w">your</span> <span class="w">windows</span> <span class="w">all</span> <span class="w">around</span> <span class="w">you.</span></p></section>
 
-      <figure style="margin:0">
-        <div class="stereo" role="img" aria-label="Side-by-side stereo view as the phone renders it: a Loka Vision Pro window floats in the room, a pinch cursor rests on it and an app dock hovers below.">
-          <div class="eye eye--left" aria-hidden="true">
-            <div class="scene">
-              <span class="clock">14:20</span>
-              <div class="panel"><div class="panel-bar"><i></i><i></i><i></i></div><img src="logo-mark.png" alt=""></div>
-              <span class="pinch"></span>
-              <div class="dock"><b></b><b></b><b></b><b></b></div>
-            </div>
-          </div>
-          <div class="eye eye--right" aria-hidden="true">
-            <div class="scene">
-              <span class="clock">14:20</span>
-              <div class="panel"><div class="panel-bar"><i></i><i></i><i></i></div><img src="logo-mark.png" alt=""></div>
-              <span class="pinch"></span>
-              <div class="dock"><b></b><b></b><b></b><b></b></div>
-            </div>
-          </div>
+<section class="section" id="get" aria-labelledby="get-t" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Download</p>
+    <h2 class="h2" id="get-t">Pick your phone.</h2>
+    <p class="lede">Each one has a guide that goes from the download to the viewer, tap by tap, with every error you might meet.</p>
+    <div class="choose">
+      <article class="platform" style="--c:#3eb59f">
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM8 5.5 6.8 3.8M16 5.5l1.2-1.7"/><circle cx="9.5" cy="9.5" r=".6" fill="currentColor"/><circle cx="14.5" cy="9.5" r=".6" fill="currentColor"/><path d="M6 13h12"/></svg></span>
+        <h3>Android</h3>
+        <ul><li>Android 8.0 or newer, 6DoF with ARCore</li><li>Installed over USB from a Windows PC, once</li><li>Updates itself after that</li><li>Your Android apps in windows, through Shizuku</li></ul>
+        <div class="actions">
+          <a class="btn btn-ink" href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-arm64.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download arm64</a>
+          <a class="btn btn-line" href="install-android.html">Step-by-step guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></a>
+          <p class="file">Loka_Vision_Pro-arm64.zip · 215 MB · older 32-bit phones: <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-armv7.zip">armv7</a> · APK only: <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-arm64.apk">arm64</a>, <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-armv7.apk">armv7</a></p>
         </div>
-        <figcaption class="stereo-caption"><span>SBS render · left / right eye</span><span>Passthrough + app window</span></figcaption>
-      </figure>
+      </article>
+      <article class="platform" style="--c:#8f6bf0">
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5.5h3M11 18.5h2"/></svg></span>
+        <h3>iPhone <small class="early">early build</small></h3>
+        <ul><li>iPhone XS or newer, iOS 16 or newer, ARKit</li><li>Signed with your own Apple ID in Sideloadly</li><li>Re-signed every 7 days, settings kept</li><li>Same library, dock, themes and account as Android</li></ul>
+        <div class="actions">
+          <a class="btn btn-ink" href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/download/ios/Loka_Vision_Pro-iOS.ipa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download the IPA</a>
+          <a class="btn btn-line" href="install-iphone.html">Step-by-step guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></a>
+          <p class="file">Loka_Vision_Pro-iOS.ipa · download it on the PC, not on the iPhone</p>
+        </div>
+      </article>
+    </div>
+    <p class="guides-ar">الشرح بالعربي: <a href="install-android-ar.html">أندرويد</a> · <a href="install-iphone-ar.html">آيفون</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="look-t" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Real frames</p>
+    <h2 class="h2" id="look-t">What the viewer shows you.</h2>
+    <p class="lede">Rendered by the app itself during its automated test, one eye at a time, with the lens correction for a VR Box.</p>
+    <div class="gallery"><figure><img src="img/hero-library.jpg" alt="Library and dock: every app one look away, over a 360° street at night" loading="lazy" width="900" height="828"><figcaption><b>Library and dock</b> · every app one look away, over a 360° street at night</figcaption></figure><figure><img src="img/ios-keyboard.jpg" alt="Keyboard: type a search by looking at the keys" loading="lazy" width="900" height="828"><figcaption><b>Keyboard</b> · type a search by looking at the keys</figcaption></figure><figure><img src="img/ios-environments.jpg" alt="Environments: pick the world behind your windows" loading="lazy" width="900" height="828"><figcaption><b>Environments</b> · pick the world behind your windows</figcaption></figure><figure><img src="img/ios-calculator.jpg" alt="Windows: a calculator next to a web window" loading="lazy" width="900" height="828"><figcaption><b>Windows</b> · a calculator next to a web window</figcaption></figure><figure><img src="img/ios-youtube.jpg" alt="YouTube XR: search, then watch on a big screen" loading="lazy" width="900" height="828"><figcaption><b>YouTube XR</b> · search, then watch on a big screen</figcaption></figure><figure><img src="img/ios-viewers.jpg" alt="46 viewers: lens correction for the viewer you own" loading="lazy" width="900" height="828"><figcaption><b>46 viewers</b> · lens correction for the viewer you own</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="section band" id="features" aria-labelledby="features-t">
+  <div class="wrap">
+    <p class="kicker">What it does</p>
+    <h2 class="h2" id="features-t">A headset's worth of things, in a phone.</h2>
+    <ul class="features"><li><span class="ic" style="--c:#00adab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><h3>The room stays with you</h3><p>The rear camera feeds the display, so you still see your desk, your hands and the door. ARCore on Android and ARKit on iPhone follow every step: lean in and windows get closer.</p></div><span class="tags"><span class="tag and">Android</span><span class="tag ios">iPhone</span></span></li><li><span class="ic" style="--c:#dc5fd4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.7-2.3L3.4 16a1.6 1.6 0 0 1 2.4-2.1L8 16"/></svg></span><div><h3>Your hands are the controller</h3><p>Pinch in front of the camera to press, open your palm for the menu. Or press by looking: hold the dot on a button until it fills.</p></div><span class="tags"><span class="tag and">Android</span><span class="tag ios">iPhone</span></span></li><li><span class="ic" style="--c:#4d8ff7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></span><div><h3>Windows wherever you leave them</h3><p>A library and a dock like a headset's, a browser, clock, calendar, calculator and gallery, each in its own window around you.</p></div><span class="tags"><span class="tag and">Android</span><span class="tag ios">iPhone</span></span></li><li><span class="ic" style="--c:#3eb59f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM8 5.5 6.8 3.8M16 5.5l1.2-1.7"/><circle cx="9.5" cy="9.5" r=".6" fill="currentColor"/><circle cx="14.5" cy="9.5" r=".6" fill="currentColor"/><path d="M6 13h12"/></svg></span><div><h3>Your Android apps, in windows</h3><p>Through Shizuku, which one command starts from your PC, the apps on your phone open as windows inside the viewer.</p></div><span class="tags"><span class="tag and">Android</span></span></li><li><span class="ic" style="--c:#ff5a4f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><div><h3>YouTube XR</h3><p>Its own player on a big screen, with quality and 360° video, and a keyboard you type on by looking.</p></div><span class="tags"><span class="tag and">Android</span><span class="tag ios">iPhone</span></span></li><li><span class="ic" style="--c:#8f6bf0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 4.8a3.2 3.2 0 0 1 0 6.4M18 14.2A6 6 0 0 1 21 20"/></svg></span><div><h3>People</h3><p>One account on Android and iPhone: add friends by username and chat inside the viewer; voice calls on Android.</p></div><span class="tags"><span class="tag and">Android</span><span class="tag ios">iPhone</span></span></li><li><span class="ic" style="--c:#f0a93b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg></span><div><h3>Switch to VR when you want the room gone</h3><p>One toggle swaps the camera for a 360° environment: bundled panoramas or the Poly Haven library.</p></div><span class="tags"><span class="tag and">Android</span><span class="tag ios">iPhone</span></span></li><li><span class="ic" style="--c:#2fbf71"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4.2l-.4 3.6a2.3 2.3 0 0 1-4 1.2L15 15H9l-1.6 2a2.3 2.3 0 0 1-4-1.2L3 12.2A4 4 0 0 1 7 8z"/><path d="M7.5 11v3M6 12.5h3M16 12h.01M18 13.5h.01"/></svg></span><div><h3>Controllers and games</h3><p>PlayStation, Xbox and Joy-Con gamepads, a second phone as a controller, and an OpenXR runtime that patches OpenXR, Daydream and Cardboard games.</p></div><span class="tags"><span class="tag and">Android</span></span></li><li><span class="ic" style="--c:#ffab58"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span><div><h3>Missions, assistant and room capture</h3><p>Daily missions with XP and levels, an offline AI assistant with voice commands, 360° captures of your room and a hand physics lab.</p></div><span class="tags"><span class="tag and">Android</span></span></li></ul>
+  </div>
+</section>
+
+<section class="section" id="play" aria-labelledby="play-t">
+  <div class="wrap">
+    <p class="kicker">Android editions</p>
+    <h2 class="h2" id="play-t">Google Play, or the full build.</h2>
+    <p class="lede">Google Play doesn't allow apps that rewrite other apps or install APKs, so the Play edition leaves those out. Everything else is the same, and both are free.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Feature</th><th scope="col">Google Play · closed test</th><th scope="col">Full build · this site</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Install</th><td>One tap, no PC</td><td>Over USB from Windows, <a href="install-android.html">with the guide</a></td></tr>
+        <tr><th scope="row">Updates</th><td>Through Google Play</td><td>The app finds and installs them</td></tr>
+        <tr><th scope="row">Passthrough, VR, 6DoF, hands</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Browser, assistant, People</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Android apps in windows</th><td>Yes, with Shizuku</td><td>Yes, with Shizuku</td></tr>
+        <tr><th scope="row">YouTube</th><td>youtube.com in the browser</td><td>YouTube XR, with quality and 360° video</td></tr>
+        <tr><th scope="row">Files</th><td>Photos, videos and music</td><td>Every folder on the phone</td></tr>
+        <tr><th scope="row">OpenXR, Daydream, Cardboard games</th><td>Not included</td><td>Patched and run in the viewer</td></tr>
+        <tr><th scope="row">Loka Hands engine (beta)</th><td>Later</td><td>Optional download</td></tr>
+      </tbody>
+    </table></div>
+    <p class="lede" style="font-size:16px">To join the Play test, <a href="mailto:mr.malikelbialy@gmail.com?subject=Loka%20Vision%20Pro%20%E2%80%94%20Google%20Play%20test&amp;body=The%20Google%20account%20(Gmail)%20I%20use%20on%20my%20phone%3A%20">send the Gmail address on your phone</a>, then open <a href="https://play.google.com/apps/testing/com.loka.visionpro">the test link</a> once you're on the list. Staying 14 days is what gets it published for everyone.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="lens-t" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <p class="kicker">46 lens profiles</p>
+      <h2 class="h2" id="lens-t">Made for the viewer in your drawer.</h2>
+      <p class="lede">Lens distortion, eye spacing and screen offset differ on every viewer. Pick yours once and the image lines up with your eyes.</p>
+      <div class="chips"><span class="chip">Google Cardboard</span><span class="chip">Daydream View</span><span class="chip">Samsung Gear VR</span><span class="chip">VR Box</span><span class="chip">Shinecon</span><span class="chip">BOBOVR</span><span class="chip">+ 40 more</span></div>
+    </div>
+    <div class="limits">
+      <h3>Before you try it</h3>
+      <ul>
+        <li>Hand tracking needs decent light, and results vary between phones.</li>
+        <li>Performance depends on your chipset and on how heavy the scene is.</li>
+        <li>Shizuku stops when an Android phone restarts; start it again from Shizuku itself on Android 11+.</li>
+        <li>The iPhone build is early: Android apps in windows can't exist there.</li>
+        <li>Not built yet: cloud sync of game progress, advanced spatial audio, shared multi-user sessions.</li>
+      </ul>
     </div>
   </div>
+</section>
 
-  <section id="editions" aria-labelledby="editions-title">
-    <div class="wrap section">
-      <div class="section-head">
-        <span class="label">Two editions</span>
-        <h2 id="editions-title">Tap install on Google Play, or take the full build.</h2>
-        <p>Google Play doesn't allow apps that rewrite other apps or install APKs, so the Play edition leaves those out. Everything you use inside the viewer is the same in both, and both are free.</p>
-      </div>
-      <div class="editions-wrap">
-        <table class="editions">
-          <caption>What changes between the two</caption>
-          <thead>
-            <tr>
-              <th scope="col"><span>Feature</span></th>
-              <th scope="col"><b>Google Play</b><span>closed testing now</span></th>
-              <th scope="col"><b>Full build</b><span>from this site</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Install</th><td>One tap, no PC</td><td>Over USB from Windows, with the zip below</td></tr>
-            <tr><th scope="row">Updates</th><td>Automatic, through Google Play</td><td>The app finds new versions and installs them</td></tr>
-            <tr><th scope="row">Passthrough, VR, 6DoF, hands</th><td>Yes</td><td>Yes</td></tr>
-            <tr><th scope="row">Browser, assistant, Pessoas</th><td>Yes</td><td>Yes</td></tr>
-            <tr><th scope="row">Android apps in windows</th><td>Yes, with Shizuku</td><td>Yes, with Shizuku</td></tr>
-            <tr><th scope="row">YouTube</th><td>youtube.com in the XR browser</td><td>YouTube XR, its own player with quality and 360° video</td></tr>
-            <tr><th scope="row">Files</th><td>Photos, videos and music</td><td>Every folder on the phone</td></tr>
-            <tr><th scope="row">OpenXR, Daydream and Cardboard games</th><td class="only">Not included</td><td>Patches game APKs on the phone, installs them and runs them in the viewer</td></tr>
-            <tr><th scope="row">Loka Hands engine (beta)</th><td class="only">Coming later</td><td>Optional download, used on its own once installed</td></tr>
-            <tr><th scope="row">LokaConnect and OpenXR broker</th><td class="only">Not included yet</td><td>Bundled, installed from Settings</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="editions-actions">
-        <a class="btn btn-primary" href="mailto:mr.malikelbialy@gmail.com?subject=Loka%20Vision%20Pro%20%E2%80%94%20Google%20Play%20test&amp;body=The%20Google%20account%20(Gmail)%20I%20use%20on%20my%20phone%3A%20">Join the Google Play test</a>
-        <a class="btn btn-ghost" href="#install">Get the full build</a>
-      </div>
-      <p class="editions-note">Send the Gmail address you use on your phone. Once it's on the tester list, <a href="https://play.google.com/apps/testing/com.loka.visionpro">this link</a> lets you join and install from Google Play. Stay in the test for 14 days: that's what gets Loka Vision Pro published for everyone.</p>
-    </div>
-  </section>
-
-  <section id="install" aria-labelledby="install-title">
-    <div class="wrap section">
-      <div class="section-head">
-        <span class="label">Install</span>
-        <h2 id="install-title">One zip. Everything the install needs.</h2>
-        <p>Phones often block a large APK opened from the browser as unsafe. So the download is a zip for Windows with the app, Shizuku and Google's platform-tools: three commands put Loka Vision Pro on the phone over USB and switch on Shizuku, so your Android apps open in windows.</p>
-      </div>
-      <div class="install-grid">
-        <div>
-          <h3 class="pick-title">1 · Pick your version</h3>
-          <div class="versions" role="list">
-            <a class="version version--main" role="listitem" href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-arm64.zip">
-              <span class="version-name">arm64 <em>recommended</em></span>
-              <span class="version-note">Almost every phone sold since 2017</span>
-              <span class="version-file">Loka_Vision_Pro-arm64.zip · 215 MB</span>
-            </a>
-            <a class="version" role="listitem" href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-armv7.zip">
-              <span class="version-name">armv7</span>
-              <span class="version-note">Older phones running 32-bit Android</span>
-              <span class="version-file">Loka_Vision_Pro-armv7.zip · 208 MB</span>
-            </a>
-          </div>
-          <p class="version-help">Not sure? Take arm64. If the install answers <code>NO_MATCHING_ABIS</code>, your phone is 32-bit: come back for armv7.</p>
-
-          <h3 class="pick-title">2 · Install from Windows</h3>
-          <ol class="steps">
-            <li>
-              <h3>Unzip and turn on USB debugging</h3>
-              <p>On the phone: Settings › About phone, tap <b>Build number</b> 7 times, then Developer options › <b>USB debugging</b>. Plug it in.</p>
-            </li>
-            <li>
-              <h3>Open PowerShell in platform-tools</h3>
-              <p>Open the unzipped <code>platform-tools</code> folder, type <code>powershell</code> in its address bar and press Enter.</p>
-            </li>
-            <li>
-              <h3>Run the commands, tap Allow</h3>
-              <p>Copy them from the panel one by one. Allow USB debugging when you plug in, and Shizuku when Loka Vision Pro opens.</p>
-            </li>
-          </ol>
-        </div>
-
-        <div>
-          <div class="zip" aria-label="What is inside the zip">
-            <div class="terminal-bar"><span>Loka_Vision_Pro-arm64.zip</span><span>inside</span></div>
-            <ul class="zip-list">
-              <li><span class="zip-icon zip-icon--apk" aria-hidden="true"></span><code>Loka_Vision_Pro-arm64.apk</code><span>the app</span></li>
-              <li><span class="zip-icon zip-icon--shizuku" aria-hidden="true"></span><code>Shizuku.apk</code><span>opens your Android apps in windows</span></li>
-              <li><span class="zip-icon zip-icon--dir" aria-hidden="true"></span><code>platform-tools\</code><span>Google's adb, from platform-tools-latest-windows</span></li>
-              <li><span class="zip-icon zip-icon--txt" aria-hidden="true"></span><code>README.txt</code><span>the steps, offline</span></li>
-            </ul>
-          </div>
-
-          <div class="terminal" aria-label="The commands to run in PowerShell">
-            <div class="terminal-bar"><span>PowerShell · platform-tools</span><span>Windows</span></div>
-            <ol class="cmd-list">
-              <li><span class="cmd-step">Check the phone is connected</span><div class="cmd"><code>.\adb devices</code><button class="copy" type="button" data-copy=".\adb devices">Copy</button></div></li>
-              <li><span class="cmd-step">Install Loka Vision Pro</span><div class="cmd"><code>.\adb install -r &quot;..\Loka_Vision_Pro-arm64.apk&quot;</code><button class="copy" type="button" data-copy=".\adb install -r &quot;..\Loka_Vision_Pro-arm64.apk&quot;">Copy</button></div></li>
-              <li><span class="cmd-step">Install Shizuku</span><div class="cmd"><code>.\adb install -r &quot;..\Shizuku.apk&quot;</code><button class="copy" type="button" data-copy=".\adb install -r &quot;..\Shizuku.apk&quot;">Copy</button></div></li>
-              <li><span class="cmd-step">Open Shizuku once on the phone, then start it</span><div class="cmd"><code>.\adb shell 'p=$(pm path moe.shizuku.privileged.api | head -n 1); $(dirname ${p#package:})/lib/*/libshizuku.so'</code><button class="copy" type="button" data-copy=".\adb shell 'p=$(pm path moe.shizuku.privileged.api | head -n 1); $(dirname ${p#package:})/lib/*/libshizuku.so'">Copy</button></div></li>
-            </ol>
-            <p class="cmd-foot">Shizuku is running when the last line reads <code>shizuku_starter exit with 0</code>. Then open Loka Vision Pro and tap Allow. Took the armv7 zip? Swap <code>arm64</code> for <code>armv7</code> in the second command. After the phone restarts, run only the last one.</p>
-          </div>
-          <p class="apk-links">Something not working? Run <code>.\adb logcat -d &gt; "$HOME\Desktop\loka-log.txt"</code> and email the file to <a href="mailto:mr.malikelbialy@gmail.com">mr.malikelbialy@gmail.com</a>. Just the APK, without the extras: <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-arm64.apk">arm64</a> · <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-armv7.apk">armv7</a></p>
-          <p class="apk-links">New, in beta: <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Hands.apk">Loka Hands</a>, our own hand-tracking engine. Install it next to the app with <code>.\adb install -r "..\Loka_Hands.apk"</code> and hand tracking switches to it on its own; uninstall it to go back.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="iphone" aria-labelledby="iphone-title">
-    <div class="wrap section">
-      <div class="section-head">
-        <span class="label">iPhone · early build</span>
-        <h2 id="iphone-title">On iPhone too, signed on your own PC.</h2>
-        <p>The iOS app is a native Swift build on ARKit with the Android app's look: the same library and dock, the same icons, environments and themes, a keyboard you type on by looking, web windows around you, the lens correction for 46 viewers, hand tracking (point through the rear camera and pinch to press), YouTube XR on a big screen, People with the same account as on Android, and game controllers. It follows every step you take, with the rear camera or a fully virtual world behind the windows. Apple only lets an app outside the App Store in once you sign it, so you sign it yourself with Sideloadly and your Apple ID, from Windows.</p>
-      </div>
-      <div class="install-grid">
-        <div>
-          <h3 class="pick-title">1 · Download the app</h3>
-          <div class="versions" role="list">
-            <a class="version version--main" role="listitem" href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/download/ios/Loka_Vision_Pro-iOS.ipa">
-              <span class="version-name">iPhone <em>iOS 16+</em></span>
-              <span class="version-note">Any iPhone with ARKit: XS and newer</span>
-              <span class="version-file">Loka_Vision_Pro-iOS.ipa</span>
-            </a>
-          </div>
-          <p class="version-help">Download it on the PC, not on the iPhone: the iPhone can't open an IPA by itself.</p>
-
-          <h3 class="pick-title">2 · Install from Windows</h3>
-          <ol class="steps">
-            <li>
-              <h3>Install iTunes and Sideloadly</h3>
-              <p>Take iTunes and iCloud from apple.com, not the Microsoft Store versions: Sideloadly can't see the iPhone through those. Then install Sideloadly from sideloadly.io.</p>
-            </li>
-            <li>
-              <h3>Plug in the iPhone and sign</h3>
-              <p>Tap <b>Trust</b> on the iPhone. In Sideloadly, drop in the IPA, type your Apple ID and press <b>Start</b>. Your password goes to Apple only.</p>
-            </li>
-            <li>
-              <h3>Trust it and turn on Developer Mode</h3>
-              <p>On the iPhone: Settings › General › VPN &amp; Device Management › your Apple ID › <b>Trust</b>. Then Settings › Privacy &amp; Security › <b>Developer Mode</b>, on, and restart.</p>
-            </li>
-          </ol>
-        </div>
-
-        <div>
-          <div class="zip" aria-label="What to know before installing on iPhone">
-            <div class="terminal-bar"><span>Loka Vision Pro for iPhone</span><span>before you start</span></div>
-            <ul class="zip-list zip-list--notes">
-              <li><span class="zip-icon zip-icon--apk" aria-hidden="true"></span><code>7 days</code><span>a free Apple ID signs apps for a week. Then sign it again the same way: your settings stay.</span></li>
-              <li><span class="zip-icon zip-icon--txt" aria-hidden="true"></span><code>3 apps</code><span>a free Apple ID keeps up to 3 signed apps on the iPhone at once.</span></li>
-              <li><span class="zip-icon zip-icon--dir" aria-hidden="true"></span><code>Press</code><span>pinch with your hand in front of the rear camera, or keep the dot on a button until it fills up. A tap on the screen presses too, and a double tap recenters.</span></li>
-              <li><span class="zip-icon zip-icon--shizuku" aria-hidden="true"></span><code>Not yet</code><span>Android apps in windows can't exist on iPhone. Every build is tested in an iPhone simulator, by a script that wears the viewer, before it gets here.</span></li>
-            </ul>
-          </div>
-          <p class="apk-links">Sideloadly says the Apple ID can't sign? Sign in to that Apple ID on an iPhone or iPad once first. Something else wrong? Email <a href="mailto:mr.malikelbialy@gmail.com">mr.malikelbialy@gmail.com</a> with your iPhone model and what you saw.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="inside" aria-labelledby="inside-title">
-    <div class="wrap section">
-      <div class="section-head">
-        <span class="label">Inside the viewer</span>
-        <h2 id="inside-title">Put it on. This is what happens next.</h2>
-      </div>
-      <ol class="sequence">
-        <li>
-          <span class="n">01</span>
-          <h3>The room comes back</h3>
-          <p>The rear camera feeds the display, so you still see your desk, your hands and the door. On phones with ARCore you get full 6DoF: lean in and things get closer. Without ARCore it falls back to 3DoF head rotation.</p>
-        </li>
-        <li>
-          <span class="n">02</span>
-          <h3>Your hands become the controller</h3>
-          <p>Hand and arm tracking runs on the phone's NPU or GPU. Pinch to click, touch a panel directly to press it, open your palm to bring up the menu.</p>
-        </li>
-        <li>
-          <span class="n">03</span>
-          <h3>Windows go wherever you leave them</h3>
-          <p>Browse in a full GeckoView browser, keep a clock or calendar beside it, and open your Android apps in windows through Shizuku, which one command starts from your PC.</p>
-        </li>
-        <li>
-          <span class="n">04</span>
-          <h3>Switch to VR when you want the room gone</h3>
-          <p>One toggle swaps passthrough for a 360° environment rendered side by side. Pick the Loka interface or the Horizon-style Meta interface.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="specs" aria-labelledby="specs-title">
-    <div class="wrap section">
-      <div class="section-head">
-        <span class="label">Spec sheet</span>
-        <h2 id="specs-title">Everything it does, listed plainly.</h2>
-        <p>Items marked partial work today but depend on your phone or on something outside the app.</p>
-      </div>
-      <dl class="spec">
-        <dt>Tracking</dt>
-        <dd>6DoF with ARCore, 3DoF fallback on phones without it</dd>
-        <dt>Mixed reality</dt>
-        <dd>Camera passthrough through Camera2 and ARCore</dd>
-        <dt>Virtual reality</dt>
-        <dd>360° environments in side-by-side stereo</dd>
-        <dt>Hands</dt>
-        <dd>Hand and arm tracking (RTMPose / MediaPipe) on NPU or GPU, pinch, palm menu, Direct Touch <span class="tag">partial</span></dd>
-        <dt>Controllers</dt>
-        <dd>Joy-Con, PlayStation and Xbox gamepads · a second phone as a controller with LokaConnect · 6DoF color-tracked controllers</dd>
-        <dt>Runtime</dt>
-        <dd>Loka Vision Pro OpenXR runtime with on-device patching for OpenXR, Daydream and Cardboard APKs</dd>
-        <dt>Built-in apps</dt>
-        <dd>GeckoView browser, calculator, calendar, clock, AI assistant that runs offline</dd>
-        <dt>Android apps</dt>
-        <dd>Windowed Android apps through Shizuku, started over USB with one adb command <span class="tag">partial</span></dd>
-        <dt>PC hand tracking</dt>
-        <dd>LokaHybrid for Windows tracks your hands with ONNX Runtime and DirectML and streams them to the phone</dd>
-        <dt>Interface language</dt>
-        <dd>English, including voice commands</dd>
-      </dl>
-    </div>
-  </section>
-
-  <section id="viewers" aria-labelledby="viewers-title">
-    <div class="wrap section viewers-layout">
-      <div>
-        <div class="big-number" aria-hidden="true">46</div>
-        <p>lens profiles in RealityLenses</p>
-      </div>
-      <div>
-        <h2 id="viewers-title" style="margin-bottom:20px">Calibrated for the viewer in your drawer.</h2>
-        <p class="viewers-copy">Lens distortion, eye spacing and screen offset differ on every viewer. Pick yours once in RealityLenses and the image lines up with your eyes.</p>
-        <ul class="viewer-list" aria-label="Some supported viewers">
-          <li>Google Cardboard</li>
-          <li>Daydream View</li>
-          <li>Samsung Gear VR</li>
-          <li>VR Box</li>
-          <li>Shinecon</li>
-          <li>BOBOVR</li>
-          <li class="more">+ 40 more profiles</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="limits" aria-labelledby="limits-title">
-    <div class="wrap section">
-      <div class="section-head">
-        <span class="label">Before you try it</span>
-        <h2 id="limits-title">What to expect, honestly.</h2>
-      </div>
-      <div class="limits">
-        <div>
-          <h3>Known limits</h3>
-          <ul>
-            <li>Hand tracking needs decent light and a calibrated viewer, and results vary between phones.</li>
-            <li>Performance depends on your chipset and on how heavy the scene is.</li>
-            <li>Shizuku stops when the phone restarts: start it again over Wi-Fi (Android 11+) or with its adb command.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Not built yet</h3>
-          <ul>
-            <li>Cloud sync for game progress across devices</li>
-            <li>Advanced spatial audio modelling</li>
-            <li>Multi-user shared sessions</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq" aria-labelledby="faq-title">
-    <div class="wrap section">
-      <div class="section-head">
-        <span class="label">Questions</span>
-        <h2 id="faq-title">Before you ask.</h2>
-      </div>
-      <div class="faq">
-        <details class="faq-item">
-          <summary>Why install from a PC instead of tapping the APK?</summary>
-          <p>Phones often flag a large APK opened from the browser as unsafe and refuse it. Installing over USB with Google's own <code>adb</code> skips that prompt, and the same cable starts Shizuku.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Will updating wipe my settings?</summary>
-          <p>No. Every release is signed with the same key, so a new version installs over the old one. The app also tells you when a new version is out and can install it for you.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Do I need the PC after every restart?</summary>
-          <p>Only for Shizuku, and only on Android 10 or older. From Android 11 on, Shizuku starts over Wi-Fi with wireless debugging: the app's Setup screen walks you through it.</p>
-        </details>
-        <details class="faq-item">
-          <summary>The Shizuku command says &ldquo;No such file&rdquo; or &ldquo;not found&rdquo;</summary>
-          <p>Older guides start Shizuku with <code>start.sh</code>, a file that current Shizuku no longer creates: use the command above instead. If that one fails too, open Shizuku, tap <em>Start by connecting to a computer</em>, then <em>View command</em>, and run the command it shows with <code>.\</code> in front of <code>adb</code>.</p>
-        </details>
-        <details class="faq-item">
-          <summary>What is Loka Hands?</summary>
-          <p>Our own hand-tracking engine, a small separate app. With it installed, Loka Vision Pro tracks your hands through it: it brightens a dim room before looking for hands, keeps your left and right hands from swapping, and learns your bone lengths so the 3D hand stays steady. It's in beta: if tracking feels worse, uninstall it and the built-in tracker takes over again.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Which version do I download?</summary>
-          <p>arm64 fits almost every phone sold since 2017. If <code>adb install</code> answers <code>INSTALL_FAILED_NO_MATCHING_ABIS</code>, your phone runs 32-bit Android: take armv7.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Does it work without ARCore?</summary>
-          <p>Yes. Tracking drops to 3DoF (head rotation only) and the camera still shows the room. With ARCore you get 6DoF.</p>
-        </details>
-        <details class="faq-item">
-          <summary>What does Shizuku do, and is it safe?</summary>
-          <p>Shizuku is a free, open-source app that lets Loka Vision Pro open your Android apps in windows without root. It only runs when you start it, and it asks before any app may use it.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Something isn't working. What should I send?</summary>
-          <p>Reproduce the problem, then run <code>.\adb logcat -d &gt; "$HOME\Desktop\loka-log.txt"</code> from the platform-tools folder and email the file to <a href="mailto:mr.malikelbialy@gmail.com">mr.malikelbialy@gmail.com</a>.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section id="source" aria-labelledby="source-title">
-    <div class="wrap section">
-      <div class="section-head">
-        <span class="label">Source</span>
-        <h2 id="source-title">Free software under GPL-3.0.</h2>
-      </div>
-      <div class="source-box">
-        <div>
-          <p>Every copy of Loka Vision Pro comes with the right to its complete source code: to study it, change it and share it under the same license.</p>
-          <p>Email us with the version you installed and we'll send the full corresponding source for that release, free of charge.</p>
-        </div>
-        <a class="btn btn-ghost" href="mailto:mr.malikelbialy@gmail.com?subject=Loka%20Vision%20Pro%20source%20request&amp;body=Version%3A%20">Request the source</a>
-      </div>
-      <p class="credits">Based on <a href="https://github.com/mt-VR/HyperXR">HyperMagic (HyperXR)</a> by mt-VR and contributors, and built with code from MagicXR and PhoneXR by Samrat Beketov, all used under GPL-3.0. Also uses GeckoView, ARCore, MediaPipe, ONNX Runtime, LuaJIT, libyuv, Resonance Audio and Shizuku.</p>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
+<section class="section" id="faq" aria-labelledby="faq-t" style="padding-top:0">
   <div class="wrap">
-    <a class="brand" href="#top">
-      <img src="logo-mark.png" alt="" width="28" height="28">
-      <span>Loka Vision Pro</span>
-    </a>
+    <p class="kicker">Questions</p>
+    <h2 class="h2" id="faq-t">Before you ask.</h2>
+    <div class="faq"><details><summary>Is it really free?</summary><div><p>Yes, on both phones, with no account required. It's free software under GPL-3.0: never pay anyone for it.</p></div></details><details><summary>Why install Android from a PC instead of tapping the APK?</summary><div><p>Phones often flag a large APK opened from the browser as unsafe and refuse it. Installing over USB with Google's own adb skips that prompt, and the same cable starts Shizuku. The <a href="install-android.html">Android guide</a> walks through it.</p></div></details><details><summary>Why does the iPhone app need Sideloadly?</summary><div><p>Apple only lets an app from outside the App Store onto an iPhone once it's signed. Sideloadly signs it with your own free Apple ID, for 7 days at a time. The <a href="install-iphone.html">iPhone guide</a> has every step.</p></div></details><details><summary>Will updating wipe my settings?</summary><div><p>No. On Android every release is signed with the same key, and the app finds and installs new versions itself. On iPhone, re-signing keeps your settings.</p></div></details><details><summary>Do I need the PC after every restart?</summary><div><p>Only for Shizuku, and only on Android 10 or older. From Android 11 on, Shizuku starts over Wi-Fi with wireless debugging.</p></div></details><details><summary>Does it work without ARCore?</summary><div><p>Yes. Tracking drops to 3DoF (head rotation only) and the camera still shows the room. With ARCore you get 6DoF.</p></div></details><details><summary>What is Loka Hands?</summary><div><p>Our own hand-tracking engine for Android, a small separate app in beta. Install it next to Loka Vision Pro with <code>.\adb install -r "..\Loka_Hands.apk"</code> (<a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Hands.apk">download</a>) and tracking switches to it; uninstall it to go back.</p></div></details><details><summary>What does Shizuku do, and is it safe?</summary><div><p>Shizuku is a free, open-source app that lets Loka Vision Pro open your Android apps in windows without root. It only runs when you start it, and it asks before any app may use it.</p></div></details><details><summary>Something isn't working. What should I send?</summary><div><p>Each guide ends with the common errors and their fixes. If yours isn't there, email <a href="mailto:mr.malikelbialy@gmail.com">mr.malikelbialy@gmail.com</a> with your phone model and what you saw; on Android, the guide's log command makes a file to attach.</p></div></details></div>
+  </div>
+</section>
+
+<section class="section" id="source" aria-labelledby="source-t" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <p class="kicker">Source</p>
+      <h2 class="h2" id="source-t">Free software, under GPL-3.0.</h2>
+    </div>
+    <div class="limits">
+      <p class="lede" style="margin-top:0">Every copy comes with the right to its complete source code: to study it, change it and share it under the same license. <a href="mailto:mr.malikelbialy@gmail.com?subject=Loka%20Vision%20Pro%20source%20request&amp;body=Version%3A%20">Email us with the version you installed</a> and we'll send the source for that release, free of charge.</p>
+      <p class="lede" style="font-size:15px">Based on <a href="https://github.com/mt-VR/HyperXR">HyperMagic (HyperXR)</a> by mt-VR and the HyperMagic contributors, with code from MagicXR and PhoneXR by Samrat Beketov, all under GPL-3.0. Also uses GeckoView, ARCore, ARKit, MediaPipe, ONNX Runtime, LuaJIT, libyuv, Resonance Audio and Shizuku.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section closing" aria-labelledby="close-t">
+  <h2 class="big" id="close-t">Put it <em>on.</em></h2>
+  <div class="actions">
+    <a class="btn btn-ink" href="install-android.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM8 5.5 6.8 3.8M16 5.5l1.2-1.7"/><circle cx="9.5" cy="9.5" r=".6" fill="currentColor"/><circle cx="14.5" cy="9.5" r=".6" fill="currentColor"/><path d="M6 13h12"/></svg>Android guide</a>
+    <a class="btn btn-line" href="install-iphone.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5.5h3M11 18.5h2"/></svg>iPhone guide</a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Malik El-Bialy · Loka Vision Pro</span>
+    <span class="spacer"></span>
     <a href="privacy.html">Privacy</a>
     <a href="delete-account.html">Delete your account</a>
     <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0 license</a>
+    <a href="https://malikelbialy.github.io/">malikelbialy.github.io</a>
     <a href="mailto:mr.malikelbialy@gmail.com">mr.malikelbialy@gmail.com</a>
-    <span>© <span id="year">2026</span> Malik El-Bialy</span>
   </div>
 </footer>
-
 <script>
-  document.getElementById("year").textContent = new Date().getFullYear();
-
+  for (const el of document.querySelectorAll("[data-year]")) el.textContent = new Date().getFullYear();
   const COPY_RESET_MS = 2000;
   for (const button of document.querySelectorAll(".copy")) {
     button.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(button.dataset.copy);
-        button.dataset.state = "done";
+        button.classList.add("done");
         button.textContent = "Copied";
       } catch {
-        button.dataset.state = "fail";
         button.textContent = "Select + Ctrl+C";
       }
-      setTimeout(() => { delete button.dataset.state; button.textContent = "Copy"; }, COPY_RESET_MS);
+      setTimeout(() => { button.classList.remove("done"); button.textContent = "Copy"; }, COPY_RESET_MS);
     });
   }
+</script>
+<script>
+  const statement = document.querySelector("[data-statement]");
+  const words = [...statement.querySelectorAll(".w")];
+  function light() {
+    const r = statement.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35)));
+    const lit = Math.round(progress * words.length);
+    words.forEach((w, i) => w.classList.toggle("on", i < lit));
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) words.forEach(w => w.classList.add("on"));
+  else { addEventListener("scroll", light, { passive: true }); light(); }
 </script>
 </body>
 </html>
