@@ -218,6 +218,10 @@
   .zip-icon--dir { background: var(--violet); }
   .zip-icon--shizuku { background: var(--magenta); }
   .zip-icon--txt { background: var(--yellow); }
+  /* notes rather than files: the explanation wraps, left-aligned, under a fixed-width key */
+  .zip-list--notes li { grid-template-columns: 18px 112px 1fr; align-items: baseline; }
+  .zip-list--notes .zip-icon { align-self: center; }
+  .zip-list--notes span:last-child { text-align: left; line-height: 1.45; }
 
   .terminal { border: 1px solid var(--line); border-radius: var(--radius); background: #070809; overflow: hidden; }
   .terminal-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 400 12px/1 var(--mono); color: var(--muted); }
@@ -346,6 +350,7 @@
     .source-box { grid-template-columns: 1fr; padding: 24px; }
       .versions { grid-template-columns: 1fr; }
     .zip-list li { grid-template-columns: 18px 1fr; row-gap: 2px; padding-block: 8px; }
+    .zip-list--notes li { grid-template-columns: 18px 1fr; }
     /* editions: one block per feature, Play and full labelled inline */
     .editions { min-width: 0; }
     .editions thead { display: none; }
@@ -377,6 +382,7 @@
     <nav class="nav" aria-label="Main">
       <a href="#editions">Editions</a>
       <a href="#install">Install</a>
+      <a href="#iphone">iPhone</a>
       <a href="#inside">Inside the viewer</a>
       <a href="#specs">Specs</a>
       <a href="#faq">FAQ</a>
@@ -530,6 +536,58 @@
           </div>
           <p class="apk-links">Something not working? Run <code>.\adb logcat -d &gt; "$HOME\Desktop\loka-log.txt"</code> and email the file to <a href="mailto:mr.malikelbialy@gmail.com">mr.malikelbialy@gmail.com</a>. Just the APK, without the extras: <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-arm64.apk">arm64</a> · <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-armv7.apk">armv7</a></p>
           <p class="apk-links">New, in beta: <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Hands.apk">Loka Hands</a>, our own hand-tracking engine. Install it next to the app with <code>.\adb install -r "..\Loka_Hands.apk"</code> and hand tracking switches to it on its own; uninstall it to go back.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iphone" aria-labelledby="iphone-title">
+    <div class="wrap section">
+      <div class="section-head">
+        <span class="label">iPhone · early build</span>
+        <h2 id="iphone-title">On iPhone too, signed on your own PC.</h2>
+        <p>The iOS app is a native Swift build on ARKit: it follows every step you take, shows each eye its own view for the viewer, and puts a launcher and web windows in your room, the rear camera or a fully virtual world behind them. Apple only lets an app outside the App Store in once you sign it, so you sign it yourself with Sideloadly and your Apple ID, from Windows.</p>
+      </div>
+      <div class="install-grid">
+        <div>
+          <h3 class="pick-title">1 · Download the app</h3>
+          <div class="versions" role="list">
+            <a class="version version--main" role="listitem" href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/download/ios/Loka_Vision_Pro-iOS.ipa">
+              <span class="version-name">iPhone <em>iOS 16+</em></span>
+              <span class="version-note">Any iPhone with ARKit: XS and newer</span>
+              <span class="version-file">Loka_Vision_Pro-iOS.ipa</span>
+            </a>
+          </div>
+          <p class="version-help">Download it on the PC, not on the iPhone: the iPhone can't open an IPA by itself.</p>
+
+          <h3 class="pick-title">2 · Install from Windows</h3>
+          <ol class="steps">
+            <li>
+              <h3>Install iTunes and Sideloadly</h3>
+              <p>Take iTunes and iCloud from apple.com, not the Microsoft Store versions: Sideloadly can't see the iPhone through those. Then install Sideloadly from sideloadly.io.</p>
+            </li>
+            <li>
+              <h3>Plug in the iPhone and sign</h3>
+              <p>Tap <b>Trust</b> on the iPhone. In Sideloadly, drop in the IPA, type your Apple ID and press <b>Start</b>. Your password goes to Apple only.</p>
+            </li>
+            <li>
+              <h3>Trust it and turn on Developer Mode</h3>
+              <p>On the iPhone: Settings › General › VPN &amp; Device Management › your Apple ID › <b>Trust</b>. Then Settings › Privacy &amp; Security › <b>Developer Mode</b>, on, and restart.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div>
+          <div class="zip" aria-label="What to know before installing on iPhone">
+            <div class="terminal-bar"><span>Loka Vision Pro for iPhone</span><span>before you start</span></div>
+            <ul class="zip-list zip-list--notes">
+              <li><span class="zip-icon zip-icon--apk" aria-hidden="true"></span><code>7 days</code><span>a free Apple ID signs apps for a week. Then sign it again the same way: your settings stay.</span></li>
+              <li><span class="zip-icon zip-icon--txt" aria-hidden="true"></span><code>3 apps</code><span>a free Apple ID keeps up to 3 signed apps on the iPhone at once.</span></li>
+              <li><span class="zip-icon zip-icon--dir" aria-hidden="true"></span><code>Look to press</code><span>keep the dot on a button and it fills up, then presses. A tap on the screen presses too, and a double tap recenters.</span></li>
+              <li><span class="zip-icon zip-icon--shizuku" aria-hidden="true"></span><code>Not yet</code><span>Android apps in windows can't exist on iPhone. Hands, lens correction and the built-in apps are coming build by build.</span></li>
+            </ul>
+          </div>
+          <p class="apk-links">Sideloadly says the Apple ID can't sign? Sign in to that Apple ID on an iPhone or iPad once first. Something else wrong? Email <a href="mailto:mr.malikelbialy@gmail.com">mr.malikelbialy@gmail.com</a> with your iPhone model and what you saw.</p>
         </div>
       </div>
     </div>
