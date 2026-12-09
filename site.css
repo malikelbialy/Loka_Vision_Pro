@@ -349,3 +349,4 @@ html[dir="rtl"] .dock { padding: 6px 14px 6px 6px; }
 html[dir="rtl"] .dock-brand { margin-right: 0; margin-left: 6px; }
 html[dir="rtl"] .btn svg[aria-hidden] path[d^="M5 12h14"] { transform: scaleX(-1); transform-origin: center; }
 html[dir="rtl"] .trouble b { text-align: right; }
+.shot > .phone + .term { margin-top: 18px; }
