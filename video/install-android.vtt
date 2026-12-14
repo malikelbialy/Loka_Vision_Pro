@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:03.400
+Install on Android
+From the download to the viewer. You need a Windows PC for the first install only.
+
+00:00:03.800 --> 00:00:08.000
+Step 1: Download the zip on your PC
+Take arm64: it runs on almost every phone sold since 2017. armv7 is only for older 32-bit phones.
+
+00:00:08.400 --> 00:00:13.400
+Step 2: Unzip it
+Right-click the zip, choose Extract All…, then Extract. Inside: the app, Shizuku and platform-tools.
+
+00:00:13.800 --> 00:00:19.000
+Step 3: Turn on Developer options
+Settings › About phone, then tap Build number 7 times in a row. Type your PIN if it asks.
+
+00:00:19.400 --> 00:00:24.200
+Step 4: Switch on USB debugging
+Settings › Developer options (often under System). Switch on USB debugging and tap OK.
+
+00:00:24.600 --> 00:00:28.600
+Step 5: Plug the phone into the PC
+Use a port on the PC itself, unlock the phone, and pick File transfer.
+
+00:00:29.000 --> 00:00:34.000
+Step 6: Open PowerShell in platform-tools
+Open the platform-tools folder, click the address bar, type powershell and press Enter.
+
+00:00:34.400 --> 00:00:40.200
+Step 7: Check that the phone answers
+Run .\adb devices. On the phone, tick Always allow and tap Allow, then run it again: “device” means connected.
+
+00:00:40.600 --> 00:00:45.600
+Step 8: Install Loka Vision Pro
+Run the install command and wait for Success. It takes 30 seconds to 2 minutes.
+
+00:00:46.000 --> 00:00:50.200
+Step 9: Install Shizuku
+Shizuku lets Loka Vision Pro open your Android apps in windows inside the viewer, without root.
+
+00:00:50.600 --> 00:00:56.000
+Step 10: Open Shizuku once, then start it
+Open the Shizuku app on the phone once. Then copy the start command from the guide and run it.
+
+00:00:56.400 --> 00:01:02.000
+Step 11: Open Loka Vision Pro
+Seven setup screens: allow the camera and microphone, pick your viewer, and tap Allow for Shizuku.
+
+00:01:02.400 --> 00:01:06.600
+Step 12: Put the phone in the viewer
+Phone sideways, rear camera uncovered. Look or pinch to press; open your palm for the menu.
+
+00:01:07.000 --> 00:01:11.600
+Step 13: After a restart
+Shizuku stops when the phone restarts. On Android 11+, start it again from Shizuku itself, no PC needed.
+
+00:01:12.000 --> 00:01:16.200
+Every command, ready to copy.
+malikelbialy.github.io/Loka_Vision_Pro/install-android.html

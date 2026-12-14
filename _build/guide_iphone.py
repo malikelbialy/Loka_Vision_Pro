@@ -36,6 +36,9 @@ META = {
         trouble_lede="دوّر على الرسالة اللي ظاهرة عندك بالظبط.",
     ),
 }
+VIDEO = dict(slug="install-iphone", duration="PT1M6S", upload="2026-12-14",
+             label={"en": "The whole iPhone install in 66 seconds, every step below in the same order. English captions.",
+                    "ar": "التثبيت كله على آيفون في 66 ثانية، بنفس ترتيب الخطوات اللي تحت. الفيديو بالإنجليزي ومعاه ترجمة مكتوبة."})
 
 AR_NOTE = " (الرسم بالإنجليزي زي ما هيظهر على آيفون لغته إنجليزي)"
 

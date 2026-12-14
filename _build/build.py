@@ -29,8 +29,18 @@ def guide(module, lang, path, current, alternates, other_guide):
         for i, s in enumerate(steps, 1))
     tr = "".join(f'<div><b dir="ltr">{a}</b>{b}</div>' for a, b in trouble)
     other_name, other_href = other_guide
+    v = module.VIDEO
+    video = (f'<figure class="watch">'
+             f'<video controls preload="metadata" playsinline width="1920" height="1080" '
+             f'poster="video/{v["slug"]}-poster.jpg" aria-describedby="watch-cap">'
+             f'<source src="video/{v["slug"]}.mp4" type="video/mp4">'
+             f'<track kind="captions" src="video/{v["slug"]}.vtt" srclang="en" label="English" default>'
+             f'</video><figcaption id="watch-cap">{v["label"][lang]}</figcaption></figure>')
     howto = {"@context": "https://schema.org", "@type": "HowTo", "name": m["title"], "description": m["desc"],
              "inLanguage": lang, "totalTime": "PT20M",
+             "video": {"@type": "VideoObject", "name": m["title"], "description": m["desc"],
+                       "thumbnailUrl": f"{SITE}video/{v['slug']}-poster.jpg", "contentUrl": f"{SITE}video/{v['slug']}.mp4",
+                       "uploadDate": v["upload"], "duration": v["duration"]},
              "step": [{"@type": "HowToStep", "name": s["title"], "url": f"{SITE}{path}#{s['id']}"} for s in steps]}
     html = head(lang, m["title"] + " · Loka Vision Pro", m["desc"], path, alternates,
                 extra=f'<script type="application/ld+json">{json.dumps(howto, ensure_ascii=False)}</script>\n')
@@ -41,6 +51,7 @@ def guide(module, lang, path, current, alternates, other_guide):
   <h1>{m["h1"]}</h1>
   <p class="lede">{m["lede"]}</p>
   <div class="need">{need}</div>
+  {video}
 </div></header>
 <div class="guide">
   <nav class="toc" aria-label="{"الخطوات" if lang == "ar" else "Steps"}"><ol>{toc}</ol></nav>

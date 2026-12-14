@@ -38,6 +38,9 @@ META = {
         trouble_lede="دوّر على الرسالة اللي ظاهرة عندك بالظبط.",
     ),
 }
+VIDEO = dict(slug="install-android", duration="PT1M16S", upload="2026-12-14",
+             label={"en": "The whole Android install in 76 seconds, every step below in the same order. English captions.",
+                    "ar": "التثبيت كله على أندرويد في 76 ثانية، بنفس ترتيب الخطوات اللي تحت. الفيديو بالإنجليزي ومعاه ترجمة مكتوبة."})
 
 AR_NOTE = " (الرسم بالإنجليزي زي ما هيظهر على موبايل لغته إنجليزي)"
 
