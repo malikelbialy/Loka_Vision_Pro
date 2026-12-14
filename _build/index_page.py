@@ -1,7 +1,7 @@
 """The home page."""
 
 import json
-from common import (SITE, ZIP_ARM64, ZIP_ARMV7, APK_ARM64, APK_ARMV7, HANDS_APK, IPA, MAIL, head, dock, footer, icon)
+from common import (SITE, RELEASE, ZIP_ARM64, ZIP_ARMV7, APK_ARM64, APK_ARMV7, HANDS_APK, IPA, MAIL, head, dock, footer, icon)
 
 TITLE = "Loka Vision Pro: mixed reality on the phone you already own"
 DESC = ("Loka Vision Pro turns an Android phone or an iPhone and a cheap VR viewer into a mixed reality headset: "
@@ -58,6 +58,11 @@ FAQ = [
 ]
 
 
+# Other spellings people search for, so they all resolve to this app.
+BRAND_ALIASES = ["LokaVision Pro", "Loka Vision", "لوكا فيجن برو", "لوكا فيجن"]
+AUTHOR = {"@type": "Person", "name": "Malik El-Bialy", "alternateName": ["Loka", "مالك البيلي"],
+          "url": "https://malikelbialy.github.io/", "sameAs": ["https://github.com/malikelbialy"]}
+
 def statement():
     text = "Slide your phone into a cheap VR viewer, and ✦ Loka Vision Pro puts your room, your hands and your windows all around you."
     out = []
@@ -75,10 +80,14 @@ def render():
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
            "description": DESC, "url": SITE, "image": SITE + "img/hero-library.jpg",
            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-           "author": {"@type": "Person", "name": "Malik El-Bialy", "alternateName": "Loka", "url": "https://malikelbialy.github.io/"}}
+           "alternateName": BRAND_ALIASES, "downloadUrl": RELEASE, "installUrl": SITE + "install-android.html",
+           "author": AUTHOR}
+    site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Loka Vision Pro",
+               "alternateName": BRAND_ALIASES, "url": SITE, "inLanguage": ["en", "ar"], "publisher": AUTHOR}
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
-    extra = (f'<script type="application/ld+json">{json.dumps(app)}</script>\n'
+    extra = (f'<script type="application/ld+json">{json.dumps(site_ld, ensure_ascii=False)}</script>\n'
+             f'<script type="application/ld+json">{json.dumps(app, ensure_ascii=False)}</script>\n'
              f'<script type="application/ld+json">{json.dumps(faq_ld)}</script>\n')
     h = head("en", TITLE, DESC, "", extra=extra)
     h += dock("en", "home")
@@ -100,7 +109,7 @@ def render():
   <div class="hero-card">
     <div class="hero-bg" role="img" aria-label="Inside the viewer: the Loka Vision Pro library and dock floating over a street at night"></div>
     <p class="hero-meta"><strong>Mixed reality for phones</strong>Android 8.0+ and iPhone XS+ · free · GPL-3.0</p>
-    <h1 class="hero-title"><span>Loka</span><span>Vision <span class="pro">Pro</span></span></h1>
+    <h1 class="hero-title"><span>Loka</span> <span>Vision <span class="pro">Pro</span></span></h1>
     <div class="hero-foot">
       <a class="btn btn-light" href="install-android.html">{icon("android")}Install on Android</a>
       <a class="btn btn-glass" href="install-iphone.html">{icon("phone")}Install on iPhone</a>

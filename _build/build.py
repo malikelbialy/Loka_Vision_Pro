@@ -1,5 +1,6 @@
 """Writes the site's pages: python3 _build/build.py (from the repo root or anywhere)."""
 
+import datetime
 import json
 import pathlib
 import sys
@@ -92,7 +93,8 @@ def main():
     (ROOT / "index.html").write_text(index_page.render(), encoding="utf-8")
     print("wrote index.html")
     pages = ["", a["en"], a["ar"], i["en"], i["ar"], "privacy.html", "delete-account.html"]
-    urls = "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>2026-12-09</lastmod></url>\n" for p in pages)
+    today = datetime.date.today().isoformat()
+    urls = "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{today}</lastmod></url>\n" for p in pages)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n',
         encoding="utf-8")
